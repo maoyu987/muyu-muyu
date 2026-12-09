@@ -207,6 +207,8 @@
 测试和 UI 只通过以下公开行为操作游戏状态：
 
 - `tap(input)`：判断点击区域、最小间隔和节奏，结算耐久、碎屑、连击、词条与碎裂。
+- `advance(now)`：仅推进随时间变化的连击衰减，不产生敲击收益。
+- `getSnapshot()`：返回 UI 使用的只读游戏快照。
 - `upgradeMallet()`：检查碎屑并提升木槌等级。
 - `unlockMaterial(materialId)`：首次解锁材质。
 - `reforgeMaterial(materialId)`：消耗一个残骸与半价碎屑执行再制。
