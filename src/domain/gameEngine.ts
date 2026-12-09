@@ -19,6 +19,12 @@ interface EngineOptions {
   initialSnapshot?: GameSnapshot;
 }
 
+export interface DebugPatch {
+  scraps?: number;
+  durability?: number;
+  malletLevel?: number;
+}
+
 const rejected = (reason: "miss" | "cooldown"): TapResult => ({
   accepted: false,
   reason,
@@ -201,6 +207,19 @@ export class GameEngine {
 
   setReducedMotion(reducedMotion: boolean): void {
     this.state.settings.reducedMotion = reducedMotion;
+  }
+
+  debugPatch(patch: DebugPatch): void {
+    if (patch.scraps !== undefined && Number.isFinite(patch.scraps)) {
+      this.state.scraps = Math.max(0, patch.scraps);
+    }
+    if (patch.malletLevel !== undefined && Number.isFinite(patch.malletLevel)) {
+      this.state.malletLevel = Math.min(4, Math.max(0, Math.round(patch.malletLevel)));
+    }
+    const fish = this.state.fishes[this.state.equippedMaterial];
+    if (fish && patch.durability !== undefined && Number.isFinite(patch.durability)) {
+      fish.durability = Math.min(fish.maxDurability, Math.max(1, patch.durability));
+    }
   }
 
   getSnapshot(): GameSnapshot {
