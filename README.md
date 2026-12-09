@@ -37,4 +37,4 @@ PATH=/Users/maoyu/.nvm/versions/node/v24.14.0/bin:$PATH npm run build
 
 ## 素材说明
 
-首版使用的五张视觉参考图由项目所有者提供并确认拥有公开使用权。素材位于 `src/assets/reference/`，仅用于《木鱼木语》首版视觉呈现。
+首版使用的五张视觉参考图由项目所有者提供并确认拥有公开使用权。素材位于 `src/assets/reference/`，仅用于《木鱼木语》首版视觉呈现。主界面的 `cutout-*.png` 为透明背景主体抠图；`crop-salient.swift` 与 `saliency.swift` 记录了 macOS Vision 主体裁切步骤。

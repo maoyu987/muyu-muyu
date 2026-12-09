@@ -114,13 +114,15 @@ export function WoodfishStage({ snapshot, onTap }: WoodfishStageProps) {
         <span className="mallet" ref={malletRef} aria-hidden="true">
           <Hammer size={46} strokeWidth={2.4} />
         </span>
-        <span className="woodfish-medallion">
+        <span className={`woodfish-medallion material-${materialId}`}>
           <img
-            src={asset.hero}
+            src={asset.cutout}
+            className="woodfish-cutout"
             alt={`${asset.name}木鱼`}
             draggable={false}
             ref={fishRef}
           />
+          <span className="woodfish-shadow" aria-hidden="true" />
           <CrackOverlay damage={damage} />
         </span>
         <span className="tap-hint">轻敲一下</span>
